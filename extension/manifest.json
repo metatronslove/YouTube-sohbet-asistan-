@@ -1,0 +1,68 @@
+{
+	"manifest_version": 3,
+	"name": "__MSG_manifest_name__",
+	"version": "1.0",
+	"description": "__MSG_manifest_description__",
+	"default_locale": "tr",
+	"permissions": [
+		"activeTab",
+		"storage",
+		"downloads",
+		"notifications",
+		"scripting",
+		"identity"
+	],
+	"host_permissions": [
+		"https://www.youtube.com/*",
+		"https://youtube.com/*",
+		"https://yourdomain.com/api/*"
+	],
+	"background": {
+		"service_worker": "background.js"
+	},
+	"content_scripts": [
+		{
+			"matches": ["https://www.youtube.com/*", "https://youtube.com/*"],
+			"js": ["i18n.js", "content.js"],
+			"css": ["styles.css", "instantMessaging.css"]
+		}
+	],
+	"action": {
+		"default_popup": "popup.html",
+		"default_title": "__MSG_manifest_default_title__",
+		"default_icon": {
+			"16": "icons/icon16.png",
+			"48": "icons/icon48.png",
+			"128": "icons/icon128.png"
+		}
+	},
+	"web_accessible_resources": [
+		{
+			"resources": [
+				"locales/*.json",
+				"chatManager.js",
+				"chatRecorder.js",
+				"greetingManager.js",
+				"mentionNotifier.js",
+				"messageManager.js",
+				"multiSessionManager.js",
+				"playlistManager.js",
+				"songAnnouncer.js",
+				"instantMessaging.js",
+				"styles.css",
+				"instantMessaging.css",
+				"icons/icon48.png"
+			],
+			"matches": ["https://www.youtube.com/*", "https://youtube.com/*"]
+		}
+	],
+	"oauth2": {
+		"client_id": "YOUR_GOOGLE_OAUTH_CLIENT_ID",
+		"scopes": ["__MSG_manifest_oauth_scopes__"]
+	},
+	"icons": {
+		"16": "icons/icon16.png",
+		"48": "icons/icon48.png",
+		"128": "icons/icon128.png"
+	}
+}

@@ -1,0 +1,202 @@
+/* YouTube Canlı Yayın Asistanı - Ana Stiller */
+.ytc-mini-player {
+	position: fixed;
+	bottom: 20px;
+	right: 20px;
+	z-index: 10000;
+	background: white;
+	border-radius: 8px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+	overflow: hidden;
+	transition: all 0.3s ease;
+}
+
+.ytc-mini-player iframe {
+	border: none;
+	display: block;
+}
+
+.ytc-player-controls {
+	display: flex;
+	background: #f8f9fa;
+	padding: 8px;
+	justify-content: space-between;
+}
+
+.ytc-player-controls button {
+	background: #4285f4;
+	color: white;
+	border: none;
+	padding: 6px 12px;
+	border-radius: 4px;
+	cursor: pointer;
+	font-size: 12px;
+	transition: background 0.2s;
+}
+
+.ytc-player-controls button:hover {
+	background: #3367d6;
+}
+
+.ytc-fullscreen-chat {
+	position: fixed !important;
+	top: 0 !important;
+	left: 0 !important;
+	width: 100% !important;
+	height: 100% !important;
+	z-index: 10000 !important;
+	background: white !important;
+}
+
+.ytc-session-view {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 80%;
+	height: 80%;
+	background: white;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	z-index: 10001;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.ytc-session-tabs {
+	display: flex;
+	background: #f1f3f4;
+	border-bottom: 1px solid #ddd;
+}
+
+.ytc-session-tab {
+	padding: 12px 16px;
+	cursor: pointer;
+	border-bottom: 2px solid transparent;
+}
+
+.ytc-session-tab.active {
+	border-bottom-color: #ff0000;
+	color: #ff0000;
+	font-weight: 500;
+}
+
+.ytc-session-content {
+	height: calc(100% - 45px);
+}
+
+.ytc-session-frame {
+	width: 100%;
+	height: 100%;
+	border: none;
+}
+
+.ytc-extension-user {
+	font-weight: bold !important;
+	text-shadow: 0 0 3px rgba(255, 0, 0, 0.5) !important;
+}
+
+.ytc-extension-user::after {
+	content: " ⚡";
+	color: #4285f4;
+}
+
+.ytc-notification {
+	position: fixed;
+	top: 20px;
+	right: 20px;
+	background: white;
+	border-left: 4px solid #4285f4;
+	padding: 12px 16px;
+	border-radius: 4px;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+	z-index: 10002;
+	max-width: 300px;
+	animation: ytc-slideIn 0.3s ease;
+}
+
+@keyframes ytc-slideIn {
+	from {
+	transform: translateX(100%);
+	opacity: 0;
+	}
+	to {
+	transform: translateX(0);
+	opacity: 1;
+	}
+}
+
+.ytc-tooltip {
+	position: absolute;
+	background: rgba(0, 0, 0, 0.8);
+	color: white;
+	padding: 6px 10px;
+	border-radius: 4px;
+	font-size: 12px;
+	z-index: 10003;
+	pointer-events: none;
+}
+
+.ytc-control-panel {
+	position: fixed;
+	top: 10px;
+	right: 10px;
+	background: white;
+	border: 1px solid #ddd;
+	border-radius: 6px;
+	padding: 8px;
+	z-index: 9999;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.ytc-control-button {
+	background: #f1f3f4;
+	border: none;
+	border-radius: 4px;
+	padding: 6px 10px;
+	margin: 2px;
+	cursor: pointer;
+	font-size: 12px;
+	transition: background 0.2s;
+}
+
+.ytc-control-button:hover {
+	background: #dfe1e5;
+}
+
+.ytc-recording-indicator {
+	position: fixed;
+	bottom: 10px;
+	left: 10px;
+	background: #ea4335;
+	color: white;
+	padding: 6px 10px;
+	border-radius: 4px;
+	font-size: 12px;
+	z-index: 9999;
+	animation: ytc-pulse 1.5s infinite;
+}
+
+@keyframes ytc-pulse {
+	0% { opacity: 1; }
+	50% { opacity: 0.6; }
+	100% { opacity: 1; }
+}
+
+/* YouTube dark mode desteği */
+html[dark] .ytc-mini-player,
+html[dark] .ytc-session-view,
+html[dark] .ytc-control-panel,
+html[dark] .ytc-notification {
+	background: #202020;
+	color: #f1f1f1;
+	border-color: #333;
+}
+
+html[dark] .ytc-player-controls {
+	background: #2c2c2c;
+}
+
+html[dark] .ytc-session-tabs {
+	background: #2c2c2c;
+	border-bottom-color: #333;
+}

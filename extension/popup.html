@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>YouTube Canlı Yayın Asistanı</title>
+	<style>
+		body {
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			width: 450px;
+			margin: 0;
+			padding: 0;
+			background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+			color: #333;
+		}
+
+		.container {
+			padding: 15px;
+		}
+
+		.header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			background: #ff0000;
+			color: white;
+			padding: 12px 15px;
+			border-radius: 8px 8px 0 0;
+			margin: -15px -15px 15px -15px;
+			box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+		}
+
+		.logo {
+			display: flex;
+			align-items: center;
+			font-weight: bold;
+			font-size: 16px;
+		}
+
+		.logo-icon {
+			width: 24px;
+			height: 24px;
+			margin-right: 10px;
+			background: white;
+			border-radius: 50%;
+			padding: 3px;
+		}
+
+		.status {
+			font-size: 12px;
+			background: rgba(255, 255, 255, 0.2);
+			padding: 3px 8px;
+			border-radius: 12px;
+		}
+
+		.section {
+			background: white;
+			border-radius: 8px;
+			padding: 12px;
+			margin-bottom: 15px;
+			box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+		}
+
+		.section-title {
+			font-weight: 600;
+			margin-top: 0;
+			margin-bottom: 12px;
+			padding-bottom: 8px;
+			border-bottom: 1px solid #eee;
+			color: #ff0000;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+		}
+
+		.toggle-switch {
+			position: relative;
+			display: inline-block;
+			width: 40px;
+			height: 22px;
+		}
+
+		.toggle-switch input {
+			opacity: 0;
+			width: 0;
+			height: 0;
+		}
+
+		.slider {
+			position: absolute;
+			cursor: pointer;
+			top: 0;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			background-color: #ccc;
+			transition: .4s;
+			border-radius: 34px;
+		}
+
+		.slider:before {
+			position: absolute;
+			content: "";
+			height: 16px;
+			width: 16px;
+			left: 3px;
+			bottom: 3px;
+			background-color: white;
+			transition: .4s;
+			border-radius: 50%;
+		}
+
+		input:checked + .slider {
+			background-color: #4CAF50;
+		}
+
+		input:checked + .slider:before {
+			transform: translateX(18px);
+		}
+
+		.option {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 10px;
+			padding: 8px 0;
+		}
+
+		.option:not(:last-child) {
+			border-bottom: 1px solid #f0f0f0;
+		}
+
+		.button {
+			background: #4285F4;
+			color: white;
+			border: none;
+			padding: 8px 12px;
+			border-radius: 4px;
+			cursor: pointer;
+			font-size: 13px;
+			transition: background 0.3s;
+			width: 100%;
+			margin-top: 5px;
+		}
+
+		.button:hover {
+			background: #3367D6;
+		}
+
+		.button.secondary {
+			background: #f1f3f4;
+			color: #5f6368;
+		}
+
+		.button.secondary:hover {
+			background: #dfe1e5;
+		}
+
+		.online-users {
+			max-height: 150px;
+			overflow-y: auto;
+		}
+
+		.user-item {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 8px;
+			border-radius: 4px;
+			margin-bottom: 5px;
+			background: #f9f9f9;
+		}
+
+		.user-item:hover {
+			background: #f0f0f0;
+		}
+
+		.extension-user {
+			font-weight: bold;
+			text-shadow: 0 0 5px rgba(255, 0, 0, 0.3);
+		}
+
+		.chat-btn {
+			background: #34A853;
+			color: white;
+			border: none;
+			padding: 4px 8px;
+			border-radius: 3px;
+			cursor: pointer;
+			font-size: 12px;
+		}
+
+		.footer {
+			text-align: center;
+			margin-top: 15px;
+			font-size: 12px;
+			color: #5f6368;
+		}
+
+		.tab-content {
+			display: none;
+		}
+
+		.tab-content.active {
+			display: block;
+		}
+
+		.tabs {
+			display: flex;
+			margin-bottom: 15px;
+			border-bottom: 1px solid #ddd;
+		}
+
+		.tab {
+			padding: 8px 15px;
+			cursor: pointer;
+			border-bottom: 2px solid transparent;
+		}
+
+		.tab.active {
+			border-bottom: 2px solid #ff0000;
+			color: #ff0000;
+			font-weight: 500;
+		}
+
+		.badge {
+			background: #ff0000;
+			color: white;
+			border-radius: 10px;
+			padding: 2px 6px;
+			font-size: 11px;
+			margin-left: 5px;
+		}
+
+		.loading {
+			text-align: center;
+			padding: 20px;
+			color: #777;
+		}
+
+		.error {
+			color: #d93025;
+			padding: 10px;
+			background: #fce8e6;
+			border-radius: 4px;
+			margin: 10px 0;
+			font-size: 13px;
+		}
+
+		.stream-item {
+			display: flex;
+			justify-content: space-between;
+			padding: 8px;
+			border-bottom: 1px solid #eee;
+		}
+
+		.stream-info {
+			flex: 1;
+		}
+
+		.stream-title {
+			font-weight: 500;
+			margin-bottom: 4px;
+		}
+
+		.stream-channel {
+			font-size: 12px;
+			color: #606060;
+		}
+
+		.viewer-count {
+			background: #f1f1f1;
+			padding: 4px 8px;
+			border-radius: 12px;
+			font-size: 12px;
+			min-width: 40px;
+			text-align: center;
+		}
+	</style>
+</head>
+<body>
+<div class="header">
+		<h1 class="title" data-i18n-key="manifest_name">YouTube Canlı Yayın Asistanı</h1>
+		<div class="status-container">
+			<span id="status" data-i18n-key="popup_status_active">Aktif</span>
+		</div>
+	</div>
+
+	<div class="tabs">
+		<button class="tab active" data-tab="main" data-i18n-key="popup_main_features">Ana Özellikler</button>
+		<button class="tab" data-tab="private" data-i18n-key="popup_private_messages">Özel Mesajlar</button>
+		<button class="tab" data-tab="streams" data-i18n-key="popup_popular_broadcasts">Popüler Yayınlar</button>
+		<button class="tab" data-tab="settings" data-i18n-key="popup_settings">Ayarlar</button>
+	</div>
+
+	<div id="main-tab" class="tab-content active">
+		<div class="automation-section">
+			<h3 data-i18n-key="popup_automation_toggle">Sohbet Otomasyonu</h3>
+			<label class="switch">
+				<input type="checkbox" id="automation-toggle" checked>
+				<span class="slider"></span>
+			</label>
+		</div>
+
+		<div class="features-section">
+			<h3 data-i18n-key="popup_chat_management">Sohbet Yönetimi</h3>
+			<button id="fullscreen-chat" data-i18n-key="popup_fullscreen_chat">Tam Ekran Sohbet</button>
+			<button id="save-chat" data-i18n-key="popup_save_chat">Sohbeti Kaydet</button>
+			<button id="add-session" data-i18n-key="popup_add_session">Yeni Oturum Ekle</button>
+		</div>
+
+		<div class="presets-section">
+			<h3 data-i18n-key="popup_preset_select">Bir mesaj şablonu seçin</h3>
+			<button class="preset-btn" data-preset="welcome" data-i18n-key="popup_preset_welcome">Hoş geldin mesajı</button>
+			<button class="preset-btn" data-preset="thanks" data-i18n-key="popup_preset_thanks">Teşekkür mesajı</button>
+			<button class="preset-btn" data-preset="follow" data-i18n-key="popup_preset_follow">Takip isteği</button>
+			<button id="send-message-btn" data-i18n-key="popup_send_message">Mesajı Gönder</button>
+			<button id="manage-messages" data-i18n-key="popup_manage_messages">Mesajları Yönet</button>
+		</div>
+	</div>
+
+	<div id="private-tab" class="tab-content">
+		<div class="online-users-section">
+			<h3 data-i18n-key="popup_online_users">Çevrimiçi Kullanıcılar <span id="user-count">0</span></h3>
+			<div id="online-users-list" data-i18n-key="popup_loading_users">Kullanıcılar yükleniyor...</div>
+			<button id="refresh-users" data-i18n-key="popup_refresh_users">Kullanıcıları Yenile</button>
+		</div>
+
+		<div class="private-messages-section">
+			<h3 data-i18n-key="popup_private_messages">Özel Mesajlar</h3>
+			<div id="private-chat-container" data-i18n-key="popup_no_active_chat">Aktif özel sohbet bulunamadı</div>
+		</div>
+	</div>
+
+	<div id="streams-tab" class="tab-content">
+		<h3 data-i18n-key="popup_popular_streams">Aktif Canlı Yayınlar <span id="stream-count">0</span></h3>
+		<div id="streams-list" data-i18n-key="popup_loading_streams">Yayınlar yükleniyor...</div>
+		<button id="refresh-streams" data-i18n-key="popup_refresh_streams">Yayınları Yenile</button>
+	</div>
+
+	<div id="settings-tab" class="tab-content">
+		<div class="general-settings">
+			<h3 data-i18n-key="popup_general_settings">Genel Ayarlar</h3>
+			<div class="setting-item">
+				<label data-i18n-key="popup_auto_start">Otomatik başlat</label>
+				<label class="switch"><input type="checkbox" id="auto-start-toggle"><span class="slider"></span></label>
+			</div>
+			<div class="setting-item">
+				<label data-i18n-key="popup_chat_recording">Sohbet kaydı</label>
+				<label class="switch"><input type="checkbox" id="chat-recording-toggle"><span class="slider"></span></label>
+			</div>
+			<div class="setting-item">
+				<label data-i18n-key="popup_notification_sound">Bildirim sesi</label>
+				<label class="switch"><input type="checkbox" id="notification-sound-toggle"><span class="slider"></span></label>
+			</div>
+		</div>
+
+		<div class="drive-integration">
+			<h3 data-i18n-key="popup_drive_integration">Google Drive Entegrasyonu</h3>
+			<div id="drive-status" data-i18n-key="popup_drive_not_connected">Google Drive bağlantısı kurulmadı</div>
+			<button id="connect-drive" data-i18n-key="popup_connect_drive">Google Drive Bağla</button>
+		</div>
+
+		<div class="about-section">
+			<h3 data-i18n-key="popup_about">Hakkında</h3>
+			<p id="about-text" data-i18n-key="popup_about_title">YouTube Canlı Yayın Asistanı v1.0</p>
+			<p data-i18n-key="popup_developer">Geliştirici: Sizin İsminiz</p>
+			<button data-i18n-key="popup_help">Yardım</button>
+			<button data-i18n-key="popup_feedback">Geri Bildirim</button>
+		</div>
+	</div>
+
+	<div class="footer" data-i18n-key="popup_copyright">© 2023 YouTube Canlı Yayın Asistanı | Tüm hakları saklıdır</div>
+
+	<script src="i18n.js"></script>
+	<script src="popup.js"></script>
+</body>
+</html>
