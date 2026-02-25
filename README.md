@@ -324,3 +324,11 @@ Sorularınız ve destek için:
 ---
 
 **Not**: Bu eklenti YouTube API'sini doğrudan kullanmaz, sadece web arayüzü ile etkileşime girer. YouTube'un kullanım şartlarına uygun olarak kullanın.
+
+## ☕ Destek Olun / Support
+
+Projemi beğendiyseniz, bana bir kahve ısmarlayarak destek olabilirsiniz!
+
+[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://buymeacoffee.com/metatronslove)
+
+Teşekkürler! 🙏
